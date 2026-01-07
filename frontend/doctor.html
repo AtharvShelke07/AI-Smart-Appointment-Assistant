@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Doctor Dashboard</h2>
+<button onclick="load()">Refresh</button>
+
+<div id="list"></div>
+
+<script>
+async function load() {
+  const res = await fetch("http://localhost:5000/doctor");
+  const data = await res.json();
+
+  list.innerHTML = "";
+  data.forEach(a => {
+    list.innerHTML += `<p>
+      Patient: ${a.patientId} |
+      Time: ${a.timeSlot} |
+      Status: ${a.status}
+    </p>`;
+  });
+}
+</script>
+
+</body>
+</html>

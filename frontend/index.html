@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Smart Appointment Assistant</title>
+</head>
+<body>
+
+<h2>AI Smart Appointment Assistant</h2>
+
+<input id="name" placeholder="Patient Name"><br><br>
+
+<textarea id="symptoms" placeholder="Enter symptoms"></textarea><br><br>
+
+<!-- TIME INPUT (NO TEXT MISTAKE POSSIBLE) -->
+<input id="timeSlot" type="time"><br><br>
+
+<button onclick="book()">Book Appointment</button>
+
+<pre id="output"></pre>
+
+<script>
+async function book() {
+  const payload = {
+    patientName: document.getElementById("name").value,
+    symptoms: document.getElementById("symptoms").value,
+    timeSlot: document.getElementById("timeSlot").value
+  };
+
+  console.log("📤 SENDING:", payload);
+
+  const res = await fetch("http://localhost:5000/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+
+  const data = await res.json();
+  console.log("📥 RECEIVED:", data);
+
+  document.getElementById("output").innerText =
+    `Doctor: ${data.doctor}\nUrgency: ${data.urgency}\nTime: ${data.timeSlot}`;
+}
+</script>
+
+</body>
+</html>

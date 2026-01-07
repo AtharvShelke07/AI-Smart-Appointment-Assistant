@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>AI Appointment Chat</h2>
+
+<div id="chat"></div>
+
+<input id="msg" placeholder="Type message">
+<button onclick="send()">Send</button>
+
+<script>
+let messages = [];
+
+async function send() {
+  const uid = localStorage.getItem("uid");
+
+  messages.push({ role: "user", text: msg.value });
+
+  const res = await fetch("http://localhost:5000/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      uid,
+      messages
+    })
+  });
+
+  const data = await res.json();
+  messages.push({ role: "assistant", text: data.reply });
+
+  chat.innerHTML += `<p><b>You:</b> ${msg.value}</p>`;
+  chat.innerHTML += `<p><b>AI:</b> ${data.reply}</p>`;
+
+  msg.value = "";
+}
+</script>
+
+</body>
+</html>

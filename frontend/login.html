@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+</head>
+<body>
+
+<h2>Login / Signup</h2>
+
+<input id="email" placeholder="Email"><br><br>
+<input id="password" type="password" placeholder="Password"><br><br>
+
+<button onclick="signup()">Sign Up</button>
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+/* 🔹 FIREBASE WEB CONFIG (CORRECT) */
+const firebaseConfig = {
+  apiKey: "AIzaSyBWqHgBhYK2LoH7uzhF0rJhrNTwmkm7XlY",
+  authDomain: "ai-smart-appointment.firebaseapp.com",
+  projectId: "ai-smart-appointment",
+  storageBucket: "ai-smart-appointment.appspot.com",
+  messagingSenderId: "720484606624",
+  appId: "1:720484606624:web:b776eec660ce15fe68dfc5"
+};
+
+/* 🔹 INITIALIZE FIREBASE (ONLY ONCE) */
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+/* 🔹 SIGN UP */
+window.signup = async () => {
+  try {
+    const userCredential = await createUserWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+
+    localStorage.setItem("uid", userCredential.user.uid);
+    window.location.href = "dashboard.html";
+
+  } catch (e) {
+    document.getElementById("msg").innerText = e.message;
+  }
+};
+
+/* 🔹 LOGIN */
+window.login = async () => {
+  try {
+    const userCredential = await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+
+    localStorage.setItem("uid", userCredential.user.uid);
+    window.location.href = "dashboard.html";
+
+  } catch (e) {
+    document.getElementById("msg").innerText = e.message;
+  }
+};
+</script>
+
+</body>
+</html>
